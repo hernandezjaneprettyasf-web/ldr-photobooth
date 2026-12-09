@@ -104,7 +104,6 @@ input:focus { border-color:#c99bad; }
 }
 .filter-btn.active { background:#39333d;color:white;border-color:#39333d; }
 
-/* Photostrip design gallery */
 .design-grid {
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
@@ -158,7 +157,6 @@ input:focus { border-color:#c99bad; }
 .mini-sticker.e { top:44%;left:1%; }
 .mini-sticker.f { top:44%;right:1%; }
 
-/* Theme artwork previews */
 .t-bows { background-color:#f7cbd7;background-image:repeating-linear-gradient(0deg,#fff5 0 5px,transparent 5px 18px),repeating-linear-gradient(90deg,#fff5 0 5px,transparent 5px 18px); }
 .t-checker { background-color:#eee;background-image:conic-gradient(#242424 25%,white 0 50%,#242424 0 75%,white 0);background-size:22px 22px; }
 .t-roses { background-color:#e8d7c6;background-image:radial-gradient(circle at 15% 20%,#b85b65 0 5px,transparent 6px),radial-gradient(circle at 85% 75%,#b85b65 0 6px,transparent 7px),repeating-linear-gradient(45deg,#fff3 0 4px,transparent 4px 12px); }
@@ -314,7 +312,6 @@ const filterCSS = {
   cool:"saturate(.9) hue-rotate(12deg) contrast(1.04)"
 };
 
-/* 12 illustrated photostrip themes */
 const themes = [
   {id:"bows",cls:"t-bows",bg:"#f7cbd7",ink:"#9d4969",sticker:["🎀","♡","🎀","♡","♡","🎀"],pattern:"gingham"},
   {id:"checker",cls:"t-checker",bg:"#f4f1ed",ink:"#222222",sticker:["🎀","♡","♛","★","★","🖤"],pattern:"checker"},
@@ -558,7 +555,6 @@ function wait(ms) {
   return new Promise(resolve=>setTimeout(resolve,ms));
 }
 
-/* Each camera becomes its own separate photo */
 function captureOneCamera(video) {
   const canvas = document.createElement("canvas");
   canvas.width = 700;
@@ -654,7 +650,6 @@ $("startBtn").addEventListener("click",async()=>{
   }
 });
 
-/* Decorative photostrip artwork */
 function drawPattern(ctx,theme,w,h) {
   ctx.fillStyle = theme.bg;
   ctx.fillRect(0,0,w,h);
@@ -710,7 +705,7 @@ function drawSticker(ctx,text,x,y,size) {
   ctx.restore();
 }
 
-/* Photostrip: two vertical columns with no gaps */
+/* Photostrip: two vertical columns with zero gaps */
 function createStrip() {
   const theme = themes.find(t=>t.id===selectedTheme) || themes[0];
   const canvas = document.createElement("canvas");
@@ -720,7 +715,6 @@ function createStrip() {
 
   drawPattern(ctx,theme,canvas.width,canvas.height);
 
-  // Outer illustrated border
   ctx.strokeStyle = theme.ink;
   ctx.lineWidth = 15;
   ctx.strokeRect(28,28,1044,2164);
@@ -729,7 +723,6 @@ function createStrip() {
   ctx.lineWidth = 9;
   ctx.strokeRect(48,48,1004,2124);
 
-  // Decorative stickers around the edges
   const positions = [
     [85,95],[1015,95],[85,2110],[1015,2110],
     [65,570],[1035,570],[65,1080],[1035,1080],
@@ -741,14 +734,12 @@ function createStrip() {
     drawSticker(ctx,stickers[i%stickers.length],p[0],p[1],i<4?76:55);
   });
 
-  // Two columns:
-  // Left column = your four photos
-  // Right column = your partner's four photos
-  // The photos touch edge-to-edge with no gaps.
+  // Two columns: you on the left, partner on the right.
+  // All photos touch horizontally and vertically.
   const photoW = 425;
   const photoH = 405;
   const xPositions = [115,540];
-  const yPositions = [190,690,1190,1690];
+  const yPositions = [190,595,1000,1405];
 
   for(let row=0;row<4;row++) {
     const localPhoto = photos[row*2];
@@ -764,7 +755,6 @@ function createStrip() {
     }
   }
 
-  // Decorative outer frame
   ctx.strokeStyle = "#ffffffbb";
   ctx.lineWidth = 5;
   ctx.strokeRect(75,75,950,2070);
