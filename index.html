@@ -3,450 +3,832 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Our Pink Little Photobooth 🎀</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Photo Booth ♡</title>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
 
-*{box-sizing:border-box}
-body{
- margin:0;padding:20px 14px;
- font-family:'DM Sans',sans-serif;color:#81465f;
- background:linear-gradient(135deg,#fff0f5,#f7cbdc,#fceaf1);
- min-height:100vh;
+:root {
+  --ink:#38333b;
+  --muted:#89818c;
+  --paper:#fffdfb;
+  --line:#eee7e9;
+  --accent:#b77b91;
 }
-main{max-width:1000px;margin:auto}
-.hero{text-align:center;padding:35px 12px}
-.hero h1{
- font-family:'Playfair Display',serif;
- font-size:clamp(34px,7vw,58px);
- color:#b34f7b;margin:12px 0;
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  background:
+    radial-gradient(circle at 10% 10%,#f9e8ed 0,transparent 28%),
+    radial-gradient(circle at 90% 20%,#e8edf7 0,transparent 28%),
+    #f8f5f2;
 }
-.hero p{font-family:'Playfair Display',serif;font-style:italic}
-.eyebrow{letter-spacing:4px;font-size:11px;color:#b45f82;font-weight:bold}
-.decor{font-size:25px;letter-spacing:8px}
-.panel{
- background:#fffafd;border:2px solid white;
- border-radius:25px;padding:24px;margin:20px 0;
- box-shadow:0 12px 35px #9f527326;
+button,input { font:inherit; }
+button { cursor:pointer; }
+header {
+  text-align:center;
+  padding:28px 16px 16px;
 }
-h2{font-family:'Playfair Display',serif;color:#b34f7b}
-p{line-height:1.6}
-input,select,button{
- font:inherit;border-radius:13px;padding:12px 15px;
- margin:5px;border:1px solid #edbfd1;
+.logo {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(30px,5vw,48px);
+  font-weight:500;
+  letter-spacing:-1px;
 }
-input,select{background:white;color:#81465f;max-width:100%}
-input{width:230px}
-button{
- background:#d77fa4;color:white;font-weight:bold;
- border:0;cursor:pointer;box-shadow:0 4px 0 #b85f85;
- transition:.2s;
+.subtitle { color:var(--muted); font-size:13px; margin-top:6px; }
+.wrap { width:min(1120px,94%); margin:auto; padding-bottom:45px; }
+.panel {
+  background:rgba(255,255,255,.88);
+  border:1px solid #fff;
+  border-radius:22px;
+  padding:20px;
+  box-shadow:0 12px 35px #4433440d;
+  margin:14px 0;
 }
-button:hover{background:#bd628c;transform:translateY(-2px)}
-button:disabled{opacity:.5;cursor:not-allowed;transform:none}
-#status{font-weight:bold;color:#a34570}
-#roomDisplay{font-size:18px;font-weight:bold;overflow-wrap:anywhere}
-.videos{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.camera-card{
- background:#fff0f6;border:2px dashed #e8a9c3;
- padding:12px;border-radius:20px;
+h2 {
+  font-family:'Playfair Display',serif;
+  font-size:24px;
+  font-weight:500;
+  margin:0 0 14px;
 }
-video{
- width:100%;aspect-ratio:4/3;object-fit:cover;
- border-radius:14px;background:#f5d5e2;border:4px solid white;
+h3 { font-size:14px; margin:0 0 10px; }
+.small { font-size:12px; color:var(--muted); line-height:1.6; }
+.row { display:flex; flex-wrap:wrap; gap:9px; align-items:center; }
+input {
+  min-width:0;
+  padding:12px 14px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#fff;
+  outline:none;
 }
-.label{font-weight:bold;color:#a34570;margin:5px}
-.note{font-size:12px;color:#a56d84}
-#countdown{
- min-height:65px;font-size:58px;font-weight:bold;
- font-family:'Playfair Display',serif;color:#c44f82;
+input:focus { border-color:#c99bad; }
+.btn {
+  border:0;
+  border-radius:12px;
+  padding:12px 17px;
+  background:#39333d;
+  color:white;
+  font-weight:600;
+  transition:.2s;
 }
-.design-grid{
- display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+.btn:hover { transform:translateY(-1px); opacity:.9; }
+.btn.light { background:#f3edf0; color:#51434b; }
+.btn.accent { background:#b77b91; }
+.btn:disabled { opacity:.4; cursor:not-allowed; transform:none; }
+.status {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:8px 12px;
+  border-radius:30px;
+  background:#f4f0f2;
+  color:#766b73;
+  font-size:12px;
 }
-.design{
- border:2px solid #f0ccda;border-radius:17px;
- padding:15px 8px;background:#fff4f8;color:#a34570;
- box-shadow:none;width:100%;margin:0;
+.dot { width:8px;height:8px;border-radius:50%;background:#d4a0a0; }
+.dot.on { background:#65aa82; }
+.room-code {
+  font-weight:700;
+  letter-spacing:3px;
+  font-size:20px;
+  color:#a36d83;
 }
-.design.active{border:3px solid #c65e8b;background:#ffe1ed}
-.design span{display:block;font-size:30px;margin-bottom:5px}
-#gallery{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-#gallery img{
- width:105px;background:white;padding:5px 5px 18px;
- box-shadow:0 4px 12px #a3457030;
+.camera-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
 }
-.strip-wrap{background:#f8e6ed;border-radius:20px;padding:15px;margin-top:18px}
-#strip{display:block;width:min(100%,390px);height:auto;margin:auto;
- box-shadow:0 7px 20px #a3457030}
-.footer{text-align:center;padding:25px;font-family:'Playfair Display',serif}
-@media(max-width:600px){
- .videos{grid-template-columns:1fr}
- .panel{padding:17px}
+.camera-box {
+  position:relative;
+  overflow:hidden;
+  border-radius:17px;
+  background:#242027;
+  aspect-ratio:4/3;
+}
+.camera-box video {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  filter:none;
+}
+.camera-box video.mirror { transform:scaleX(-1); }
+.camera-label {
+  position:absolute;
+  left:10px;bottom:10px;
+  padding:6px 10px;
+  color:white;
+  background:#17131a9c;
+  border-radius:20px;
+  font-size:11px;
+}
+.camera-placeholder {
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  color:#e7dce4;
+  text-align:center;
+  padding:15px;
+  font-size:13px;
+  pointer-events:none;
+}
+.controls { display:flex;flex-wrap:wrap;gap:8px;margin-top:14px; }
+.filter-btn {
+  border:1px solid var(--line);
+  background:white;
+  color:#655b63;
+  border-radius:30px;
+  padding:9px 13px;
+  font-size:12px;
+}
+.filter-btn.active { background:#39333d;color:white;border-color:#39333d; }
+.design-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:13px;
+}
+.design-option {
+  border:2px solid transparent;
+  padding:7px;
+  border-radius:15px;
+  background:#f7f4f3;
+  cursor:pointer;
+  transition:.2s;
+}
+.design-option.selected {
+  border-color:#b77b91;
+  background:#f7eaf0;
+  box-shadow:0 0 0 2px #b77b9120;
+}
+.design-option:hover { transform:translateY(-2px); }
+.mini-strip {
+  width:100%;
+  aspect-ratio:2/3;
+  padding:8px;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  border:1px solid #00000016;
+  box-shadow:0 4px 12px #00000012;
+  overflow:hidden;
+}
+.mini-photo {
+  flex:1;
+  min-height:0;
+  border:2px solid #ffffffaa;
+  background:linear-gradient(135deg,#d8c6c1,#a98c9b);
+  display:grid;
+  place-items:center;
+  font-size:clamp(13px,2vw,21px);
+  color:#fff;
+}
+.design-option:nth-child(2) .mini-photo { background:linear-gradient(135deg,#8eacc8,#253c68); }
+.design-option:nth-child(3) .mini-photo { background:linear-gradient(135deg,#9aaf8b,#526c4c); }
+.design-option:nth-child(4) .mini-photo { background:linear-gradient(135deg,#d5b7a0,#6d4940); }
+.design-option:nth-child(5) .mini-photo { background:linear-gradient(135deg,#c9b8df,#8171a7); }
+.design-option:nth-child(6) .mini-photo { background:linear-gradient(135deg,#e7c6b8,#b87571); }
+.design-option:nth-child(7) .mini-photo { background:linear-gradient(135deg,#e9d5a8,#9c774b); }
+.design-option:nth-child(8) .mini-photo { background:linear-gradient(135deg,#b8b7b4,#55565a); }
+.design-option:nth-child(2) .mini-strip { background:#172747; }
+.design-option:nth-child(3) .mini-strip { background:#e5eadc; }
+.design-option:nth-child(4) .mini-strip { background:#34231f; }
+.design-option:nth-child(5) .mini-strip { background:#e8dff2; }
+.design-option:nth-child(6) .mini-strip { background:#f7e5e1; }
+.design-option:nth-child(7) .mini-strip { background:#f0e2c6; }
+.design-option:nth-child(8) .mini-strip { background:#d8d7d2; }
+.design-option:nth-child(1) .mini-strip { background:#e9d8d1; }
+.design-option .mini-caption {
+  text-align:center;
+  font-size:17px;
+  margin-top:5px;
+  color:#76616a;
+}
+.shots {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:13px;
+}
+.shot-thumb {
+  width:65px;
+  height:65px;
+  object-fit:cover;
+  border-radius:9px;
+  border:2px solid white;
+  box-shadow:0 2px 8px #0002;
+}
+#countdown {
+  font-family:'Playfair Display',serif;
+  font-size:90px;
+  color:white;
+  text-shadow:0 3px 25px #0008;
+  position:absolute;
+  inset:0;
+  display:none;
+  place-items:center;
+  z-index:3;
+}
+.result-area { display:none; }
+.result-area img {
+  display:block;
+  width:min(340px,100%);
+  max-height:650px;
+  object-fit:contain;
+  margin:12px auto;
+  border-radius:8px;
+  box-shadow:0 12px 30px #0002;
+  background:white;
+}
+footer { text-align:center;color:#a39aa1;font-size:11px;padding:20px; }
+@media(max-width:700px) {
+  .camera-grid { grid-template-columns:1fr; }
+  .design-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .panel { padding:15px; }
 }
 </style>
 </head>
 <body>
-<main>
-
-<header class="hero">
- <div class="decor">🎀 ♡ 🌷 ♡ 🎀</div>
- <div class="eyebrow">A LITTLE PLACE FOR US</div>
- <h1>Our Pink Little Photobooth</h1>
- <p>Two hearts, two places, one little photobooth. 💗</p>
- <div class="decor">✿ ♡ ✿</div>
+<header>
+  <div class="logo">Our Little Photo Booth ♡</div>
+  <div class="subtitle">A little space for two, even from miles away.</div>
 </header>
 
-<section class="panel">
- <h2>♡ Let's Meet in Our Booth</h2>
- <p>Create a room and share its code with your person.</p>
- <button id="createBtn">Create Our Room ♡</button>
- <p id="roomDisplay">Your room code will appear here.</p>
- <p>Or join your partner's room:</p>
- <input id="roomInput" placeholder="Enter room code">
- <button id="joinBtn">Join Room 💌</button>
- <p id="status">Waiting for your little moment...</p>
-</section>
+<main class="wrap">
+  <section class="panel">
+    <h2>♡ Connect with each other</h2>
+    <p class="small">One person creates a room and sends the code to the other person. Both of you should allow camera access.</p>
+    <div class="row">
+      <button class="btn accent" id="createBtn">Create Room</button>
+      <input id="roomInput" maxlength="6" placeholder="Enter room code">
+      <button class="btn light" id="joinBtn">Join Room</button>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <span class="status"><span class="dot" id="connectionDot"></span><span id="connectionStatus">Not connected</span></span>
+      <span class="small" id="roomMessage"></span>
+    </div>
+    <div id="createdRoom" style="display:none;margin-top:13px">
+      <span class="small">Your room code:</span>
+      <div class="row">
+        <span class="room-code" id="roomCode"></span>
+        <button class="btn light" id="copyCode">Copy code</button>
+      </div>
+    </div>
+  </section>
 
-<section class="panel">
- <h2>📷 Our Cameras</h2>
- <div class="videos">
-  <div class="camera-card">
-   <div class="label">You ♡</div>
-   <video id="localVideo" autoplay muted playsinline></video>
-  </div>
-  <div class="camera-card">
-   <div class="label">Your Person ♡</div>
-   <video id="remoteVideo" autoplay playsinline></video>
-  </div>
- </div>
- <button id="cameraBtn">Turn On My Camera</button>
- <p class="note">Allow camera permission when your browser asks.</p>
-</section>
+  <section class="panel">
+    <h2>♡ Camera room</h2>
+    <div class="camera-grid">
+      <div class="camera-box">
+        <video id="localVideo" autoplay playsinline muted class="mirror"></video>
+        <div class="camera-placeholder" id="localPlaceholder">Your camera will appear here</div>
+        <div class="camera-label">You</div>
+        <div id="countdown">3</div>
+      </div>
+      <div class="camera-box">
+        <video id="remoteVideo" autoplay playsinline></video>
+        <div class="camera-placeholder" id="remotePlaceholder">Waiting for your person to join ♡</div>
+        <div class="camera-label">Your person</div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:13px">
+      <button class="btn accent" id="cameraBtn">Turn on camera</button>
+      <button class="btn light" id="switchBtn">Switch camera</button>
+    </div>
+    <h3 style="margin-top:20px">Choose your camera filter</h3>
+    <div class="controls" id="filters">
+      <button class="filter-btn active" data-filter="none">Original</button>
+      <button class="filter-btn" data-filter="soft">Soft Glow</button>
+      <button class="filter-btn" data-filter="warm">Warm</button>
+      <button class="filter-btn" data-filter="vintage">Vintage</button>
+      <button class="filter-btn" data-filter="bw">B&W</button>
+      <button class="filter-btn" data-filter="dreamy">Dreamy</button>
+      <button class="filter-btn" data-filter="cool">Cool</button>
+    </div>
+    <p class="small">The selected filter appears on your live camera preview and on the photos.</p>
+  </section>
 
-<section class="panel">
- <h2>🎀 Choose Your Photo Strip Design</h2>
- <p>Select the style you want for your downloadable photo strip.</p>
- <div class="design-grid">
-  <button class="design active" data-design="coquette">
-   <span>🎀</span>Coquette Bow
-  </button>
-  <button class="design" data-design="polaroid">
-   <span>💗</span>Pink Polaroid
-  </button>
-  <button class="design" data-design="flowers">
-   <span>🌷</span>Sweet Flowers
-  </button>
-  <button class="design" data-design="vintage">
-   <span>📷</span>Vintage Film
-  </button>
- </div>
- <p id="designStatus" class="note">Selected: Coquette Bow 🎀</p>
-</section>
+  <section class="panel">
+    <h2>♡ Choose your photostrip</h2>
+    <p class="small">Choose a frame style. The small previews show how your finished photo strip will look.</p>
+    <div class="design-grid" id="designGrid">
+      <div class="design-option selected" data-theme="blush">
+        <div class="mini-strip">
+          <div class="mini-photo">♡</div><div class="mini-photo">♡</div>
+          <div class="mini-photo">♡</div><div class="mini-photo">♡</div>
+        </div><div class="mini-caption">✧</div>
+      </div>
+      <div class="design-option" data-theme="midnight">
+        <div class="mini-strip">
+          <div class="mini-photo">✦</div><div class="mini-photo">✦</div>
+          <div class="mini-photo">✦</div><div class="mini-photo">✦</div>
+        </div><div class="mini-caption">✧</div>
+      </div>
+      <div class="design-option" data-theme="garden">
+        <div class="mini-strip">
+          <div class="mini-photo">❀</div><div class="mini-photo">❀</div>
+          <div class="mini-photo">❀</div><div class="mini-photo">❀</div>
+        </div><div class="mini-caption">✧</div>
+      </div>
+      <div class="design-option" data-theme="film">
+        <div class="mini-strip">
+          <div class="mini-photo">♥</div><div class="mini-photo">♥</div>
+          <div class="mini-photo">♥</div><div class="mini-photo">♥</div>
+        </div><div class="mini-caption">✧</div>
+      </div>
+      <div class="design-option" data-theme="lavender">
+        <div class="mini-strip">
+          <div class="mini-photo">♡</div><div class="mini-photo">♡</div>
+          <div class="mini-photo">♡</div><div class="mini-photo">♡</div>
+        </div><div class="mini-caption">✧</div>
+      </div>
+      <div class="design-option" data-theme="peach">
+        <div class="mini-strip">
+          <div class="mini-photo">♥</div><div class="mini-photo">♥</div>
+          <div class="mini-photo">♥</div><div class="mini-photo">♥</div>
+        </div><div class="mini-caption">✧</div>
+      </div>
+      <div class="design-option" data-theme="gold">
+        <div class="mini-strip">
+          <div class="mini-photo">✧</div><div class="mini-photo">✧</div>
+          <div class="mini-photo">✧</div><div class="mini-photo">✧</div>
+        </div><div class="mini-caption">✧</div>
+      </div>
+      <div class="design-option" data-theme="mono">
+        <div class="mini-strip">
+          <div class="mini-photo">♡</div><div class="mini-photo">♡</div>
+          <div class="mini-photo">♡</div><div class="mini-photo">♡</div>
+        </div><div class="mini-caption">✧</div>
+      </div>
+    </div>
+  </section>
 
-<section class="panel">
- <h2>✨ Make a Memory</h2>
- <p>Choose a photo filter:</p>
- <select id="filter">
-  <option value="none">Original</option>
-  <option value="sepia(.5) saturate(1.2)">Vintage</option>
-  <option value="brightness(1.12) saturate(1.3)">Soft Dream</option>
-  <option value="grayscale(1)">Classic B&W</option>
-  <option value="contrast(1.12) saturate(1.5)">Sweet Glow</option>
- </select>
- <p>Take four pictures for your scrapbook strip!</p>
- <div id="countdown"></div>
- <button id="captureBtn" disabled>♡ Take a Photo</button>
- <button id="resetBtn">Start Again</button>
- <p id="photoCount">0 / 4 memories captured</p>
- <div id="gallery"></div>
- <div class="strip-wrap">
-  <canvas id="strip" width="900" height="2300"></canvas>
- </div>
- <p class="note">Your little collection of moments, made with love.</p>
- <button id="downloadBtn" disabled>Download Our Photo Strip 🎀</button>
-</section>
+  <section class="panel">
+    <h2>♡ Take your pictures</h2>
+    <p class="small">The booth takes four pictures with a short countdown between each shot.</p>
+    <div class="row">
+      <button class="btn accent" id="startBtn" disabled>Start photo session</button>
+      <button class="btn light" id="resetBtn">Reset photos</button>
+    </div>
+    <div class="shots" id="shots"></div>
+    <p class="small" id="shotStatus">0 of 4 photos taken.</p>
+  </section>
 
-<footer class="footer">
- <div class="decor">🌷 💗 🎀 💗 🌷</div>
- Made with love, even from miles away.
-</footer>
+  <section class="panel result-area" id="resultArea">
+    <h2>♡ Your photostrip</h2>
+    <p class="small">Your four memories are ready.</p>
+    <img id="resultImage" alt="Your finished photo strip">
+    <div class="row" style="justify-content:center">
+      <button class="btn accent" id="downloadBtn">Download photostrip</button>
+      <button class="btn light" id="retakeBtn">Take again</button>
+    </div>
+  </section>
 </main>
 
+<footer>Made with love, for two hearts in two places ♡</footer>
+
 <script>
-const $=id=>document.getElementById(id);
-let peer=null,call=null,localStream=null,photos=[];
-let selectedDesign="coquette";
+const $ = id => document.getElementById(id);
 
-function status(msg){$("status").textContent=msg}
-function wait(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
+let localStream = null;
+let remoteStream = null;
+let peer = null;
+let currentCall = null;
+let roomCode = "";
+let selectedFilter = "none";
+let selectedTheme = "blush";
+let facingMode = "user";
+let photos = [];
+let isTaking = false;
+let latestStrip = null;
 
-async function startCamera(){
- try{
-  localStream=await navigator.mediaDevices.getUserMedia({
-   video:{facingMode:"user"},audio:false
-  });
-  $("localVideo").srcObject=localStream;
-  $("cameraBtn").textContent="Camera Ready ✓";
-  $("captureBtn").disabled=false;
-  status("Your camera is ready! 💗");
- }catch(e){
-  status("Camera unavailable. Please allow camera access on HTTPS.");
- }
-}
-
-function receiveCall(c){
- call=c;
- c.on("stream",stream=>{
-  $("remoteVideo").srcObject=stream;
-  status("Your person is connected! 💗");
- });
- c.on("close",()=>status("Your person disconnected."));
- c.on("error",()=>status("Connection failed. Please try again."));
-}
-
-$("cameraBtn").onclick=startCamera;
-
-$("createBtn").onclick=async()=>{
- if(!localStream)await startCamera();
- if(!localStream)return;
- peer=new Peer();
- peer.on("open",id=>{
-  $("roomDisplay").textContent="Your room code: "+id;
-  status("Room created! Send this code to your person. 🎀");
-  $("createBtn").disabled=true;
- });
- peer.on("call",incoming=>{
-  if(!localStream)return;
-  incoming.answer(localStream);
-  receiveCall(incoming);
- });
- peer.on("error",e=>status("Connection error: "+e.type));
+const filterCSS = {
+  none: "none",
+  soft: "brightness(1.08) contrast(.94) saturate(1.12)",
+  warm: "sepia(.18) saturate(1.25) brightness(1.04)",
+  vintage: "sepia(.38) contrast(.9) saturate(.8)",
+  bw: "grayscale(1) contrast(1.08)",
+  dreamy: "brightness(1.12) saturate(1.2) contrast(.88)",
+  cool: "saturate(.9) hue-rotate(12deg) contrast(1.04)"
 };
 
-$("joinBtn").onclick=async()=>{
- const id=$("roomInput").value.trim();
- if(!id){status("Please enter a room code.");return}
- if(!localStream)await startCamera();
- if(!localStream)return;
- peer=new Peer();
- peer.on("open",()=>{
-  call=peer.call(id,localStream);
-  if(call){
-   receiveCall(call);
-   status("Calling your person... 💌");
-  }else status("Could not reach that room.");
- });
- peer.on("error",e=>status("Could not connect: "+e.type));
+const themes = {
+  blush: {
+    bg:"#f4e2e5", ink:"#805565", border:"#fff8f6",
+    accent:"#c98da3", deco:"♡  ✧  ♡", footer:"together, always"
+  },
+  midnight: {
+    bg:"#172747", ink:"#f6e9d2", border:"#d6c6a4",
+    accent:"#9eb5df", deco:"✦  ☾  ✦", footer:"under the same sky"
+  },
+  garden: {
+    bg:"#e4eadc", ink:"#52674d", border:"#fffdf2",
+    accent:"#819b70", deco:"❀  ❧  ❀", footer:"bloom with me"
+  },
+  film: {
+    bg:"#382720", ink:"#f0d7bc", border:"#b99a7b",
+    accent:"#bd9274", deco:"♥  •  ♥", footer:"our little memories"
+  },
+  lavender: {
+    bg:"#e9e0f1", ink:"#716187", border:"#fffaff",
+    accent:"#aa91c7", deco:"✧  ♡  ✧", footer:"my favorite person"
+  },
+  peach: {
+    bg:"#f7e3d7", ink:"#98665b", border:"#fff9ef",
+    accent:"#d89d89", deco:"♥  ✿  ♥", footer:"you + me"
+  },
+  gold: {
+    bg:"#efe2c5", ink:"#82663c", border:"#fff9e8",
+    accent:"#c29a54", deco:"✧  ✦  ✧", footer:"a golden memory"
+  },
+  mono: {
+    bg:"#deddd9", ink:"#363638", border:"#ffffff",
+    accent:"#77777a", deco:"♡  •  ♡", footer:"just us"
+  }
 };
 
-function drawVideo(video,ctx,x,y,w,h,filter){
- ctx.save();
- ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
- const scale=Math.max(w/video.videoWidth,h/video.videoHeight);
- const sw=video.videoWidth*scale,sh=video.videoHeight*scale;
- ctx.filter=filter;
- ctx.drawImage(video,x+(w-sw)/2,y+(h-sh)/2,sw,sh);
- ctx.restore();
+function setStatus(message, connected=false) {
+  $("connectionStatus").textContent = message;
+  $("connectionDot").classList.toggle("on", connected);
 }
 
-async function capture(){
- const a=$("localVideo"),b=$("remoteVideo");
- if(!a.videoWidth){status("Turn on your camera first.");return}
- if(photos.length>=4)return;
-
- $("captureBtn").disabled=true;
- for(let n=3;n>0;n--){
-  $("countdown").textContent=n;
-  await wait(1000);
- }
-
- $("countdown").textContent="♡";
- const c=document.createElement("canvas");
- c.width=800;c.height=450;
- const ctx=c.getContext("2d");
- ctx.fillStyle="#fce5ee";ctx.fillRect(0,0,800,450);
-
- const filter=$("filter").value;
- drawVideo(a,ctx,0,0,400,450,filter);
-
- if(b.videoWidth){
-  drawVideo(b,ctx,400,0,400,450,filter);
- }else{
-  ctx.fillStyle="#f4c6d9";
-  ctx.fillRect(400,0,400,450);
-  ctx.fillStyle="#9e5372";
-  ctx.font="24px sans-serif";
-  ctx.textAlign="center";
-  ctx.fillText("Waiting for your person ♡",600,225);
- }
-
- photos.push(c.toDataURL("image/jpeg",.92));
- await render();
- $("countdown").textContent="";
- $("captureBtn").disabled=photos.length>=4;
- status(photos.length+" of 4 memories captured! 💗");
+function updateStartButton() {
+  $("startBtn").disabled = !localStream || isTaking;
 }
 
-function background(ctx){
- const canvas=$("strip");
- const w=canvas.width,h=canvas.height;
- let color="#fff0f5";
- if(selectedDesign==="polaroid")color="#ffe6ef";
- if(selectedDesign==="flowers")color="#fff1f3";
- if(selectedDesign==="vintage")color="#f3e3df";
- ctx.fillStyle=color;
- ctx.fillRect(0,0,w,h);
+async function startCamera() {
+  try {
+    if (localStream) localStream.getTracks().forEach(t => t.stop());
+    localStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode, width:{ideal:1280}, height:{ideal:960} },
+      audio: false
+    });
+    $("localVideo").srcObject = localStream;
+    $("localVideo").classList.toggle("mirror", facingMode === "user");
+    $("localPlaceholder").style.display = "none";
+    applyFilter();
+    $("cameraBtn").textContent = "Camera is on";
+    updateStartButton();
 
- ctx.textAlign="center";
- if(selectedDesign==="coquette"){
-  ctx.fillStyle="#e9b2c7";
-  ctx.font="42px Georgia";
-  for(let y=30;y<h;y+=100){
-   for(let x=40;x<w;x+=125)ctx.fillText("🎀",x,y);
+    // If a room already exists, make the new camera stream available to the other device.
+    if (peer && roomCode && !currentCall) {
+      setStatus("Camera ready — waiting for your person");
+    }
+  } catch (err) {
+    alert("Camera could not be opened. Please allow camera access in your browser settings and try again.");
+    console.error(err);
   }
- }
- if(selectedDesign==="flowers"){
-  ctx.fillStyle="#e7a4bc";
-  ctx.font="40px Georgia";
-  for(let y=30;y<h;y+=110){
-   for(let x=40;x<w;x+=130)ctx.fillText("✿",x,y);
-  }
- }
- if(selectedDesign==="polaroid"){
-  ctx.fillStyle="#e9a9c3";
-  ctx.font="35px Georgia";
-  for(let y=30;y<h;y+=120){
-   for(let x=40;x<w;x+=140)ctx.fillText("♡",x,y);
-  }
- }
- if(selectedDesign==="vintage"){
-  ctx.fillStyle="#b18b79";
-  ctx.font="22px Georgia";
-  for(let y=25;y<h;y+=85){
-   for(let x=30;x<w;x+=100)ctx.fillText("· ✦ ·",x,y);
-  }
- }
 }
 
-async function render(){
- const canvas=$("strip");
- const ctx=canvas.getContext("2d");
- const w=canvas.width;
- background(ctx);
+$("cameraBtn").addEventListener("click", startCamera);
 
- ctx.textAlign="center";
- ctx.fillStyle=selectedDesign==="vintage"?"#795747":"#a64c72";
- ctx.font="bold 48px Georgia";
- ctx.fillText(
-  selectedDesign==="vintage"?"OUR MEMORY FILM":"Our Little Moments",
-  w/2,95
- );
- ctx.font="26px Georgia";
- ctx.fillText("♡ together, even from afar ♡",w/2,145);
- ctx.font="32px Georgia";
- ctx.fillText(
-  selectedDesign==="flowers"?"🌷  ✿  🌷":
-  selectedDesign==="polaroid"?"♡  💗  ♡":
-  selectedDesign==="vintage"?"✦  1990s  ✦":"🎀  ♡  🎀",
-  w/2,195
- );
+$("switchBtn").addEventListener("click", async () => {
+  facingMode = facingMode === "user" ? "environment" : "user";
+  await startCamera();
+});
 
- $("gallery").innerHTML="";
+function applyFilter() {
+  const css = filterCSS[selectedFilter] || "none";
+  $("localVideo").style.filter = css;
+  $("remoteVideo").style.filter = css;
+}
 
- for(let i=0;i<photos.length;i++){
-  const img=new Image();
-  await new Promise(resolve=>{
-   img.onload=resolve;
-   img.src=photos[i];
-  });
-
-  const y=245+i*475;
-  ctx.save();
-  ctx.translate(w/2,y+190);
-  ctx.rotate(i%2===0?-.012:.012);
-
-  ctx.fillStyle=selectedDesign==="vintage"?"#f8eee2":"#fff";
-  ctx.shadowColor="#b66c8c";
-  ctx.shadowBlur=selectedDesign==="vintage"?5:12;
-
-  const pad=selectedDesign==="vintage"?12:24;
-  ctx.fillRect(-385,-205,770,420);
-
-  ctx.shadowBlur=0;
-  ctx.drawImage(img,-365,-185,730,365);
-
-  ctx.fillStyle=selectedDesign==="vintage"?"#795747":"#a64c72";
-  ctx.font="24px Georgia";
-  ctx.textAlign="center";
-  ctx.fillText(
-   selectedDesign==="vintage"?"MEMORY "+(i+1):
-   selectedDesign==="flowers"?"✿ memory "+(i+1)+" ✿":
-   selectedDesign==="polaroid"?"♡ memory "+(i+1)+" ♡":
-   "🎀 memory "+(i+1)+" 🎀",
-   0,210
+$("filters").addEventListener("click", e => {
+  const btn = e.target.closest("[data-filter]");
+  if (!btn) return;
+  selectedFilter = btn.dataset.filter;
+  document.querySelectorAll(".filter-btn").forEach(b =>
+    b.classList.toggle("active", b === btn)
   );
-  ctx.restore();
+  applyFilter();
+});
 
-  const thumb=new Image();
-  thumb.src=photos[i];
-  $("gallery").appendChild(thumb);
- }
+$("designGrid").addEventListener("click", e => {
+  const option = e.target.closest(".design-option");
+  if (!option) return;
+  selectedTheme = option.dataset.theme;
+  document.querySelectorAll(".design-option").forEach(el =>
+    el.classList.toggle("selected", el === option)
+  );
+});
 
- ctx.textAlign="center";
- ctx.fillStyle=selectedDesign==="vintage"?"#795747":"#b85e83";
- ctx.font="30px Georgia";
- ctx.fillText("made with love ♡",w/2,2220);
- ctx.font="25px Georgia";
- ctx.fillText("🌷  🎀  🌷",w/2,2260);
-
- $("photoCount").textContent=photos.length+" / 4 memories captured";
- $("downloadBtn").disabled=photos.length!==4;
+function makeRoomCode() {
+  return Math.random().toString(36).slice(2,8).toUpperCase();
 }
 
-document.querySelectorAll(".design").forEach(button=>{
- button.onclick=async()=>{
-  selectedDesign=button.dataset.design;
-  document.querySelectorAll(".design").forEach(b=>b.classList.remove("active"));
-  button.classList.add("active");
+function makePeer(id) {
+  return new Peer(id, {
+    debug: 1
+  });
+}
 
-  const names={
-   coquette:"Coquette Bow 🎀",
-   polaroid:"Pink Polaroid 💗",
-   flowers:"Sweet Flowers 🌷",
-   vintage:"Vintage Film 📷"
-  };
-  $("designStatus").textContent="Selected: "+names[selectedDesign];
-  await render();
- };
+function showRemote(stream) {
+  remoteStream = stream;
+  $("remoteVideo").srcObject = stream;
+  $("remotePlaceholder").style.display = "none";
+  $("remoteVideo").style.filter = filterCSS[selectedFilter];
+  setStatus("Connected together ♡", true);
+}
+
+function handleIncomingCall(call) {
+  if (!localStream) {
+    call.close();
+    setStatus("Turn on your camera first");
+    return;
+  }
+  currentCall = call;
+  call.answer(localStream);
+  call.on("stream", showRemote);
+  call.on("close", () => {
+    remoteStream = null;
+    currentCall = null;
+    $("remoteVideo").srcObject = null;
+    $("remotePlaceholder").style.display = "grid";
+    setStatus("Your person disconnected");
+  });
+  call.on("error", err => console.error(err));
+}
+
+$("createBtn").addEventListener("click", async () => {
+  if (!localStream) {
+    alert("Please turn on your camera first.");
+    return;
+  }
+  if (peer) peer.destroy();
+
+  roomCode = makeRoomCode();
+  const peerId = "ourbooth-" + roomCode.toLowerCase();
+  setStatus("Creating your room...");
+
+  peer = makePeer(peerId);
+  peer.on("open", () => {
+    $("roomCode").textContent = roomCode;
+    $("createdRoom").style.display = "block";
+    $("roomMessage").textContent = "Send this code to your person.";
+    setStatus("Room ready — waiting for your person");
+  });
+  peer.on("call", handleIncomingCall);
+  peer.on("error", err => {
+    console.error(err);
+    setStatus("Room connection error");
+    alert("Could not create the room. Please try again.");
+  });
 });
 
-$("captureBtn").onclick=capture;
-
-$("resetBtn").onclick=async()=>{
- photos=[];
- await render();
- $("countdown").textContent="";
- $("captureBtn").disabled=!localStream;
- status("A fresh page for new memories! 💗");
-};
-
-$("downloadBtn").onclick=()=>{
- if(photos.length!==4)return;
- const a=document.createElement("a");
- a.download="our-pink-little-photobooth.jpg";
- a.href=$("strip").toDataURL("image/jpeg",.95);
- a.click();
-};
-
-window.addEventListener("beforeunload",()=>{
- if(localStream)localStream.getTracks().forEach(t=>t.stop());
- if(peer)peer.destroy();
+$("copyCode").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(roomCode);
+    $("copyCode").textContent = "Copied!";
+    setTimeout(() => $("copyCode").textContent = "Copy code", 1600);
+  } catch {
+    alert("Your room code is: " + roomCode);
+  }
 });
 
-render();
+$("joinBtn").addEventListener("click", async () => {
+  if (!localStream) {
+    alert("Please turn on your camera first.");
+    return;
+  }
+  const code = $("roomInput").value.trim().toUpperCase();
+  if (!/^[A-Z0-9]{6}$/.test(code)) {
+    alert("Please enter the 6-character room code.");
+    return;
+  }
+  if (peer) peer.destroy();
+
+  roomCode = code;
+  setStatus("Connecting to your person...");
+  peer = makePeer();
+
+  peer.on("open", () => {
+    const target = "ourbooth-" + code.toLowerCase();
+    currentCall = peer.call(target, localStream);
+    if (!currentCall) {
+      setStatus("Could not reach the room");
+      return;
+    }
+    currentCall.on("stream", showRemote);
+    currentCall.on("close", () => {
+      remoteStream = null;
+      currentCall = null;
+      $("remoteVideo").srcObject = null;
+      $("remotePlaceholder").style.display = "grid";
+      setStatus("Disconnected");
+    });
+    currentCall.on("error", err => {
+      console.error(err);
+      setStatus("Connection failed");
+    });
+  });
+
+  peer.on("error", err => {
+    console.error(err);
+    setStatus("Could not connect");
+    alert("Could not join. Check the room code and try again.");
+  });
+});
+
+function wait(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+function drawVideoCover(ctx, video, x, y, w, h, mirror=false) {
+  if (!video || !video.videoWidth || !video.videoHeight) {
+    ctx.fillStyle = "#d8c9cf";
+    ctx.fillRect(x,y,w,h);
+    ctx.fillStyle = "#fff";
+    ctx.font = "30px serif";
+    ctx.textAlign = "center";
+    ctx.fillText("♡", x+w/2, y+h/2);
+    return;
+  }
+
+  const vw = video.videoWidth;
+  const vh = video.videoHeight;
+  const scale = Math.max(w/vw, h/vh);
+  const sw = w/scale;
+  const sh = h/scale;
+  const sx = (vw-sw)/2;
+  const sy = (vh-sh)/2;
+
+  ctx.save();
+  if (mirror) {
+    ctx.translate(x+w, y);
+    ctx.scale(-1,1);
+    ctx.filter = filterCSS[selectedFilter];
+    ctx.drawImage(video,sx,sy,sw,sh,0,0,w,h);
+  } else {
+    ctx.filter = filterCSS[selectedFilter];
+    ctx.drawImage(video,sx,sy,sw,sh,x,y,w,h);
+  }
+  ctx.restore();
+}
+
+function capturePhoto() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1200;
+  canvas.height = 800;
+  const ctx = canvas.getContext("2d");
+
+  ctx.fillStyle = "#29242b";
+  ctx.fillRect(0,0,1200,800);
+
+  const remoteReady = remoteStream &&
+    $("remoteVideo").readyState >= 2 &&
+    $("remoteVideo").videoWidth > 0;
+
+  if (remoteReady) {
+    drawVideoCover(ctx,$("localVideo"),0,0,600,800,false);
+    drawVideoCover(ctx,$("remoteVideo"),600,0,600,800,false);
+    ctx.fillStyle = "#ffffff55";
+    ctx.fillRect(594,0,12,800);
+  } else {
+    drawVideoCover(ctx,$("localVideo"),0,0,1200,800,false);
+  }
+
+  return canvas;
+}
+
+async function countdown() {
+  const el = $("countdown");
+  el.style.display = "grid";
+  for (let n=3; n>=1; n--) {
+    el.textContent = n;
+    await wait(850);
+  }
+  el.textContent = "♡";
+  await wait(300);
+  el.style.display = "none";
+}
+
+$("startBtn").addEventListener("click", async () => {
+  if (!localStream || isTaking) return;
+  isTaking = true;
+  updateStartButton();
+  photos = [];
+  $("shots").innerHTML = "";
+  $("resultArea").style.display = "none";
+
+  try {
+    for (let i=0; i<4; i++) {
+      $("shotStatus").textContent = `Getting photo ${i+1} of 4...`;
+      await countdown();
+      const photo = capturePhoto();
+      photos.push(photo);
+      const thumb = document.createElement("img");
+      thumb.className = "shot-thumb";
+      thumb.src = photo.toDataURL("image/jpeg",.88);
+      $("shots").appendChild(thumb);
+      $("shotStatus").textContent = `${photos.length} of 4 photos taken.`;
+      if (i < 3) await wait(1100);
+    }
+    latestStrip = createStrip();
+    $("resultImage").src = latestStrip;
+    $("resultArea").style.display = "block";
+    $("resultArea").scrollIntoView({behavior:"smooth"});
+    $("shotStatus").textContent = "Your four photos are ready! ♡";
+  } catch (err) {
+    console.error(err);
+    alert("Something went wrong while taking the photos. Please try again.");
+  } finally {
+    isTaking = false;
+    updateStartButton();
+  }
+});
+
+function createStrip() {
+  const theme = themes[selectedTheme];
+  const canvas = document.createElement("canvas");
+  canvas.width = 900;
+  canvas.height = 2200;
+  const ctx = canvas.getContext("2d");
+
+  ctx.fillStyle = theme.bg;
+  ctx.fillRect(0,0,900,2200);
+
+  // Outer frame and decorative details
+  ctx.strokeStyle = theme.ink;
+  ctx.lineWidth = 7;
+  ctx.strokeRect(28,28,844,2144);
+  ctx.strokeStyle = theme.border;
+  ctx.lineWidth = 13;
+  ctx.strokeRect(47,47,806,2106);
+
+  ctx.fillStyle = theme.ink;
+  ctx.textAlign = "center";
+  ctx.font = "48px Georgia";
+  ctx.fillText(theme.deco,450,112);
+
+  const photoX = 105;
+  const photoW = 690;
+  const photoH = 390;
+  const gap = 25;
+  let y = 155;
+
+  photos.forEach((photo,i) => {
+    ctx.save();
+    ctx.shadowColor = "#00000030";
+    ctx.shadowBlur = 15;
+    ctx.fillStyle = theme.border;
+    ctx.fillRect(photoX-14,y-14,photoW+28,photoH+28);
+    ctx.restore();
+
+    ctx.drawImage(photo,photoX,y,photoW,photoH);
+
+    ctx.strokeStyle = theme.ink + "88";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(photoX,y,photoW,photoH);
+
+    ctx.fillStyle = theme.ink;
+    ctx.textAlign = "right";
+    ctx.font = "22px Georgia";
+    ctx.fillText("0"+(i+1),photoX+photoW-12,y+photoH-12);
+
+    y += photoH + gap + 28;
+  });
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = theme.ink;
+  ctx.font = "italic 42px Georgia";
+  ctx.fillText(theme.footer,450,2045);
+
+  ctx.font = "32px Georgia";
+  ctx.fillText(theme.deco,450,2110);
+
+  return canvas.toDataURL("image/png");
+}
+
+$("downloadBtn").addEventListener("click", () => {
+  if (!latestStrip) return;
+  const link = document.createElement("a");
+  link.href = latestStrip;
+  link.download = "our-little-photostrip.png";
+  link.click();
+});
+
+function resetSession() {
+  photos = [];
+  latestStrip = null;
+  $("shots").innerHTML = "";
+  $("shotStatus").textContent = "0 of 4 photos taken.";
+  $("resultArea").style.display = "none";
+  updateStartButton();
+}
+$("resetBtn").addEventListener("click", resetSession);
+$("retakeBtn").addEventListener("click", () => {
+  resetSession();
+  $("startBtn").scrollIntoView({behavior:"smooth",block:"center"});
+});
+
+window.addEventListener("beforeunload", () => {
+  if (localStream) localStream.getTracks().forEach(t => t.stop());
+  if (peer) peer.destroy();
+});
 </script>
 </body>
 </html>
