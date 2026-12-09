@@ -710,6 +710,7 @@ function drawSticker(ctx,text,x,y,size) {
   ctx.restore();
 }
 
+/* Updated photostrip: the two original photos touch with no middle gap */
 function createStrip() {
   const theme = themes.find(t=>t.id===selectedTheme) || themes[0];
   const canvas = document.createElement("canvas");
@@ -719,7 +720,7 @@ function createStrip() {
 
   drawPattern(ctx,theme,canvas.width,canvas.height);
 
-  /* Outer illustrated border */
+  // Outer illustrated border
   ctx.strokeStyle = theme.ink;
   ctx.lineWidth = 15;
   ctx.strokeRect(28,28,1044,2164);
@@ -728,49 +729,49 @@ function createStrip() {
   ctx.lineWidth = 9;
   ctx.strokeRect(48,48,1004,2124);
 
-  /* Decorative stickers around the edges */
+  // Decorative stickers around the edges
   const positions = [
     [85,95],[1015,95],[85,2110],[1015,2110],
     [65,570],[1035,570],[65,1080],[1035,1080],
     [65,1600],[1035,1600]
   ];
+
   const stickers = theme.sticker;
   positions.forEach((p,i)=>{
     drawSticker(ctx,stickers[i%stickers.length],p[0],p[1],i<4?76:55);
   });
 
-  /* Eight separate photos: two columns, four rows */
+  // Two separate original photos side by side, with no gap
   const photoW = 425;
   const photoH = 405;
-  const xPositions = [115,560];
+  const xPositions = [115,540];
   const yPositions = [190,690,1190,1690];
 
-  photos.forEach((photo,i)=>{
-    const col = i%2;
-    const row = Math.floor(i/2);
-    const x = xPositions[col];
+  for(let row=0;row<4;row++) {
+    const leftPhoto = photos[row*2];
+    const rightPhoto = photos[row*2+1];
     const y = yPositions[row];
 
-    ctx.save();
-    ctx.shadowColor = "#00000045";
-    ctx.shadowBlur = 20;
-    ctx.fillStyle = "#fffaf5";
-    ctx.fillRect(x-13,y-13,photoW+26,photoH+26);
-    ctx.restore();
+    if(leftPhoto) {
+      ctx.drawImage(leftPhoto,xPositions[0],y,photoW,photoH);
+    }
 
-    ctx.drawImage(photo,x,y,photoW,photoH);
+    if(rightPhoto) {
+      ctx.drawImage(rightPhoto,xPositions[1],y,photoW,photoH);
+    }
 
+    // One outline around both photos
     ctx.strokeStyle = theme.ink;
     ctx.lineWidth = 5;
-    ctx.strokeRect(x,y,photoW,photoH);
-  });
-
-  /* Little decorative marks between and around the photo boxes */
-  for(let row=0;row<4;row++) {
-    const y = yPositions[row]+photoH+32;
-    drawSticker(ctx,theme.sticker[row%theme.sticker.length],535,y,35);
+    ctx.strokeRect(
+      xPositions[0],
+      y,
+      photoW*2,
+      photoH
+    );
   }
 
+  // Decorative outer frame
   ctx.strokeStyle = "#ffffffbb";
   ctx.lineWidth = 5;
   ctx.strokeRect(75,75,950,2070);
