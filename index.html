@@ -710,7 +710,7 @@ function drawSticker(ctx,text,x,y,size) {
   ctx.restore();
 }
 
-/* Updated photostrip: the two original photos touch with no middle gap */
+/* Photostrip: two vertical columns with no gaps */
 function createStrip() {
   const theme = themes.find(t=>t.id===selectedTheme) || themes[0];
   const canvas = document.createElement("canvas");
@@ -741,34 +741,27 @@ function createStrip() {
     drawSticker(ctx,stickers[i%stickers.length],p[0],p[1],i<4?76:55);
   });
 
-  // Two separate original photos side by side, with no gap
+  // Two columns:
+  // Left column = your four photos
+  // Right column = your partner's four photos
+  // The photos touch edge-to-edge with no gaps.
   const photoW = 425;
   const photoH = 405;
   const xPositions = [115,540];
   const yPositions = [190,690,1190,1690];
 
   for(let row=0;row<4;row++) {
-    const leftPhoto = photos[row*2];
-    const rightPhoto = photos[row*2+1];
+    const localPhoto = photos[row*2];
+    const partnerPhoto = photos[row*2+1];
     const y = yPositions[row];
 
-    if(leftPhoto) {
-      ctx.drawImage(leftPhoto,xPositions[0],y,photoW,photoH);
+    if(localPhoto) {
+      ctx.drawImage(localPhoto,xPositions[0],y,photoW,photoH);
     }
 
-    if(rightPhoto) {
-      ctx.drawImage(rightPhoto,xPositions[1],y,photoW,photoH);
+    if(partnerPhoto) {
+      ctx.drawImage(partnerPhoto,xPositions[1],y,photoW,photoH);
     }
-
-    // One outline around both photos
-    ctx.strokeStyle = theme.ink;
-    ctx.lineWidth = 5;
-    ctx.strokeRect(
-      xPositions[0],
-      y,
-      photoW*2,
-      photoH
-    );
   }
 
   // Decorative outer frame
