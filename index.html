@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -87,6 +86,12 @@ input:focus { border-color:#c99bad; }
   width:100%;height:100%;object-fit:cover;display:block;
 }
 .camera-box video.mirror { transform:scaleX(-1); }
+.camera-counter {
+  position:absolute;top:10px;right:10px;
+  padding:6px 10px;color:white;background:#17131acc;
+  border-radius:20px;font-size:11px;font-weight:600;
+  z-index:4;
+}
 .camera-label {
   position:absolute;left:10px;bottom:10px;
   padding:6px 10px;color:white;background:#17131a9c;
@@ -175,7 +180,7 @@ input:focus { border-color:#c99bad; }
   width:65px;height:65px;object-fit:cover;border-radius:9px;
   border:2px solid white;box-shadow:0 2px 8px #0002;
 }
-#countdown {
+#countdown, .camera-countdown {
   font-family:'Playfair Display',serif;font-size:90px;color:white;
   text-shadow:0 3px 25px #0008;position:absolute;inset:0;
   display:none;place-items:center;z-index:3;
@@ -232,12 +237,15 @@ footer { text-align:center;color:#a39aa1;font-size:11px;padding:20px; }
       <video id="localVideo" autoplay playsinline muted class="mirror"></video>
       <div class="camera-placeholder" id="localPlaceholder">Your camera will appear here</div>
       <div class="camera-label">You</div>
-      <div id="countdown">3</div>
+      <div class="camera-counter" id="localCounter">0/4 pictures</div>
+      <div id="countdown">5</div>
     </div>
     <div class="camera-box">
       <video id="remoteVideo" autoplay playsinline></video>
       <div class="camera-placeholder" id="remotePlaceholder">Waiting for your person to join ♡</div>
       <div class="camera-label">Your person</div>
+      <div class="camera-counter" id="remoteCounter">0/4 pictures</div>
+      <div id="remoteCountdown" class="camera-countdown">5</div>
     </div>
   </div>
   <div class="row" style="margin-top:13px">
@@ -301,6 +309,8 @@ let facingMode = "user";
 let photos = [];
 let isTaking = false;
 let latestStrip = null;
+let localPhotoCount = 0;
+let partnerPhotoCount = 0;
 
 const filterCSS = {
   none:"none",
@@ -555,7 +565,7 @@ function wait(ms) {
   return new Promise(resolve=>setTimeout(resolve,ms));
 }
 
-function captureOneCamera(video) {
+function captureOneCamera(video, mirror = false) {
   const canvas = document.createElement("canvas");
   canvas.width = 700;
   canvas.height = 620;
@@ -584,6 +594,12 @@ function captureOneCamera(video) {
 
   ctx.save();
   ctx.filter = filterCSS[selectedFilter] || "none";
+
+  if (mirror) {
+    ctx.translate(canvas.width,0);
+    ctx.scale(-1,1);
+  }
+
   ctx.drawImage(video,sx,sy,sw,sh,0,0,canvas.width,canvas.height);
   ctx.restore();
 
@@ -591,17 +607,22 @@ function captureOneCamera(video) {
 }
 
 async function countdown() {
-  const el = $("countdown");
-  el.style.display = "grid";
+  const localEl = $("countdown");
+  const remoteEl = $("remoteCountdown");
+  localEl.style.display = "grid";
+  remoteEl.style.display = "grid";
 
-  for (let n=3;n>=1;n--) {
-    el.textContent = n;
-    await wait(850);
+  for (let n=5;n>=1;n--) {
+    localEl.textContent = n;
+    remoteEl.textContent = n;
+    await wait(1000);
   }
 
-  el.textContent = "♡";
+  localEl.textContent = "♡";
+  remoteEl.textContent = "♡";
   await wait(300);
-  el.style.display = "none";
+  localEl.style.display = "none";
+  remoteEl.style.display = "none";
 }
 
 $("startBtn").addEventListener("click",async()=>{
@@ -610,6 +631,10 @@ $("startBtn").addEventListener("click",async()=>{
   isTaking = true;
   updateStartButton();
   photos = [];
+  localPhotoCount = 0;
+  partnerPhotoCount = 0;
+  $("localCounter").textContent = "0/4 pictures";
+  $("remoteCounter").textContent = "0/4 pictures";
   $("shots").innerHTML = "";
   $("resultArea").style.display = "none";
 
@@ -618,12 +643,17 @@ $("startBtn").addEventListener("click",async()=>{
       $("shotStatus").textContent = `Getting photo pair ${i+1} of 4...`;
       await countdown();
 
-      const localPhoto = captureOneCamera($("localVideo"));
+      const localPhoto = captureOneCamera($("localVideo"),facingMode==="user");
       const partnerPhoto = captureOneCamera(
         remoteStream ? $("remoteVideo") : null
       );
 
       photos.push(localPhoto,partnerPhoto);
+
+      localPhotoCount++;
+      partnerPhotoCount++;
+      $("localCounter").textContent = `${localPhotoCount}/4 pictures`;
+      $("remoteCounter").textContent = `${partnerPhotoCount}/4 pictures`;
 
       [localPhoto,partnerPhoto].forEach(photo=>{
         const thumb = document.createElement("img");
@@ -772,6 +802,10 @@ $("downloadBtn").addEventListener("click",()=>{
 
 function resetSession() {
   photos = [];
+  localPhotoCount = 0;
+  partnerPhotoCount = 0;
+  $("localCounter").textContent = "0/4 pictures";
+  $("remoteCounter").textContent = "0/4 pictures";
   latestStrip = null;
   $("shots").innerHTML = "";
   $("shotStatus").textContent = "0 of 8 pictures taken.";
